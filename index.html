@@ -6,28 +6,54 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
+      
+      @import url('https://fonts.googleapis.com/css?family=Orbitron&display=swap');
+      
+      html, body {
+        height: 100%;
+        width: 100%;
+      }
+
       body {
         background:#000;
         color: white;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+      }
+      
+      main {
+        position: relative;
+        top: 50%;
+        margin-top: -100px;
+        transform: translateY(-50%);
+      }
+      
+      h1 {
+        text-shadow: 0 0 1px #aaa, 0 0 10px #bbb, 0 0 30px #0ff, 0 0 40px #0ff, 0 0 50px #0ff,  0 0 60px #0ff;
       }
       
       a {
-        color: white;
-        text-shadow:
-        0 0 60px 30px #fff,  /* inner white */
-        0 0 100px 60px #f0f, /* middle magenta */
-        0 0 140px 90px #0ff;
+        color: white; 
+      }
+      
+      #button {
+        background: #A63ADF;
+        padding: 1rem 1.5rem;
+        border-bottom: 1
       }
     </style>
   </head>  
   <body>
-    <h1>Lightspeed Media!</h1>
-    
-    <p>
-      I'm your cool new webpage. Made with <a href="https://glitch.com">Glitch</a>!
-    </p>
-    
-    <a href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">Speed up</a> 
+    <main>
+      <h1>Lightspeed Media!</h1>
+
+      <p>
+        I'm your cool new webpage. 
+      </p>
+
+      <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">Speed up</a> 
+    </main>
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
     <script src="https://button.glitch.me/button.js"></script>
   </body>
