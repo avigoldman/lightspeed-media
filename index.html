@@ -8,6 +8,7 @@
     <style>
       
       @import url('https://fonts.googleapis.com/css?family=Orbitron&display=swap');
+      @import url('https://fonts.googleapis.com/css?family=Comfortaa|Source+Sans+Pro&display=swap');
       
       html, body {
         height: 100%;
@@ -15,36 +16,46 @@
       }
 
       body {
-        background:#000;
+        background: #010b13;
         color: white;
         text-align: center;
-        font-family: 'Orbitron', sans-serif;
+        font-family: 'Source Sans Pro';
         font-size: 1.5rem;
       }
       
       main {
         position: relative;
         top: 50%;
-        margin-top: -100px;
+        margin: -50px auto 0;
         transform: translateY(-50%);
+        max-width: 50rem;
+        width: 80%;
       }
       
       h1 {
-        text-shadow: 0 0 1px #aaa, 0 0 10px #bbb, 0 0 30px #0ff, 0 0 40px #0ff, 0 0 50px #0ff,  0 0 60px #0ff;
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 4px;
+        text-shadow: 0 0 1px #aaa, 0 0 30px #0ff, 0 0 40px #0ff, 0 0 50px #0ff,  0 0 60px #0ff;
+      }
+      
+      p {
+        line-height: 2rem;
       }
       
       a {
-        color: white; 
+        color: white;
       }
       
       #button {
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 2px;
         background: #A63ADF;
-        padding: .75rem 1.5rem 1rem;
+        padding: .5rem 1.5rem .75rem;
         border-bottom: 1;
         position: relative;
         text-decoration: none;
         font-weight: bold;
-        margin-top: 0rem;
+        margin-top: 1rem;
         display: inline-block;
       }
       
@@ -84,7 +95,11 @@
       <h1>Lightspeed Media </h1>
 
       <p>
-        Hey there 👋 Here's a handy little <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a> for you. 
+        Hey there 👋 Here's a handy little <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a>. It'll speed up any video or audio on the web with a single click. 
+      </p>
+      
+      <p>
+        Drag this button to your bookmark bar, and you're off 🚀.
       </p>
 
       <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">⚡ Lightspeed</a> 
