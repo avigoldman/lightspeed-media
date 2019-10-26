@@ -5,22 +5,29 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- import the webpage's stylesheet -->
-    <link rel="stylesheet" href="/style.css">
-    
-    <!-- import the webpage's javascript file -->
-    <script src="/script.js" defer></script>
+    <style>
+      body {
+        background:#000;
+        color: white;
+      }
+      
+      a {
+        color: white;
+        text-shadow:
+        0 0 60px 30px #fff,  /* inner white */
+        0 0 100px 60px #f0f, /* middle magenta */
+        0 0 140px 90px #0ff;
+      }
+    </style>
   </head>  
   <body>
-    <h1>Hi there!</h1>
+    <h1>Lightspeed Media!</h1>
     
     <p>
       I'm your cool new webpage. Made with <a href="https://glitch.com">Glitch</a>!
     </p>
-
-    <!-- include the Glitch button to show what the webpage is about and
-          to make it easier for folks to view source and remix -->
+    
+    <a href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">Speed up</a> 
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
     <script src="https://button.glitch.me/button.js"></script>
   </body>
