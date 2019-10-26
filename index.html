@@ -50,7 +50,7 @@
         font-family: 'Orbitron', sans-serif;
         letter-spacing: 2px;
         background: #A63ADF;
-        padding: .5rem 1.5rem .75rem;
+        padding: .5rem 1.25rem .9rem;
         border-bottom: 1;
         position: relative;
         text-decoration: none;
@@ -88,6 +88,25 @@
         width: 100.25%;
     }
       
+      button {
+        text-decoration: underline;
+        font: inherit;
+        font-size: 1.25rem;
+        color: #ddd;
+        background: transparent;
+        border: 0;
+        margin-top: 1rem;
+        cursor: pointer;
+      }
+      
+      aside {
+        transform-origin: 0% -100%;
+      }
+      
+      aside.isOpen {
+        transform-origin: 0% 0%;
+      }
+      
     </style>
   </head>  
   <body>
@@ -99,12 +118,27 @@
       </p>
       
       <p>
-        Drag this button to your bookmark bar, and you're off 🚀.
+        Drag this button to your bookmark bar, and you're off 🚀
       </p>
 
       <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">⚡ Lightspeed</a> 
+      <br>
+      <button>
+        View the code
+      </button>
     </main>
+    <aside>
+      <pre><code></code></pre>
+    </aside>
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
-    <script src="https://button.glitch.me/button.js"></script>
+    <script>
+      const button = document.querySelector('button')
+      const aside = document.querySelector('aside')
+      
+      button.addEventListener('click', function() {
+        alert('asdf')
+        aside.classList.toggle('isOpen')
+      })
+    </script>
   </body>
 </html>
