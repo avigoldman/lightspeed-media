@@ -99,12 +99,24 @@
         cursor: pointer;
       }
       
-      aside {
-        transform-origin: 0% -100%;
+      aside.isOpen {
+          transform: translate(0%, 0);
       }
       
-      aside.isOpen {
-        transform-origin: 0% 0%;
+      aside {
+          transform: translate(0, -1000%);
+          height: 500px;
+          max-width: 500px;
+          width: 40rem;
+          top: 0;
+          position: absolute;
+          right: 0;
+          background: white;
+          transition: .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+          bottom: 0;
+          left: 0;
+          margin: auto;
+          border: 6px solid purple;
       }
       
     </style>
