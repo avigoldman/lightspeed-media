@@ -39,20 +39,55 @@
       
       #button {
         background: #A63ADF;
-        padding: 1rem 1.5rem;
-        border-bottom: 1
+        padding: .75rem 1.5rem 1rem;
+        border-bottom: 1;
+        position: relative;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 0rem;
+        display: inline-block;
       }
+      
+      #button:after {
+        background: inherit;
+        bottom: 0;
+        content: '';
+        display: block;
+        height: 50%;
+        left: 0;
+        position: absolute;
+        right: 0;
+        transform: skewY(-1.5deg);
+        transform-origin: 100%;
+        z-index: -1;
+      }
+      
+      #button:before {
+        background: inherit;
+        top: 0;
+        content: '';
+        display: block;
+        height: 50%;
+        left: 0;
+        position: absolute;
+        right: 0;
+        transform: skewY(-1.5deg);
+        transform-origin: -100%;
+        z-index: -1;
+        width: 100.25%;
+    }
+      
     </style>
   </head>  
   <body>
     <main>
-      <h1>Lightspeed Media!</h1>
+      <h1>Lightspeed Media </h1>
 
       <p>
-        I'm your cool new webpage. 
+        Hey there 👋 Here's a handy little <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a> for you. 
       </p>
 
-      <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">Speed up</a> 
+      <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">⚡ Lightspeed</a> 
     </main>
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
     <script src="https://button.glitch.me/button.js"></script>
