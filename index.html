@@ -71,6 +71,7 @@
         font-weight: bold;
         margin-top: 1rem;
         display: inline-block;
+        cursor: move;
       }
 
       #button:after {
@@ -194,7 +195,7 @@
 
       <p>
         Hey there 👋 Here's a handy little
-        <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a>.
+        <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a> for you.
         It'll speed up any video or audio on the web with a single click.
       </p>
 
@@ -212,7 +213,7 @@
         View the code
       </button>
     </main>
-    <aside class="isOpen">
+    <aside>
       <section>
         <button id="close">
           &times;
@@ -258,9 +259,14 @@ javascript: (() =&gt; {
       style="position:fixed;top:20px;right:20px;color:black;"
     ></div>
     <script>
+      const bookmarkButton = document.querySelector('#button');
       const viewCode = document.querySelector("#viewCode");
       const close = document.querySelector("#close");
       const aside = document.querySelector("aside");
+      
+      bookmarkButton.addEventListener("click", function() {
+        alert('To install Lightspeed media ⚡️, drag and drop the purple button into your bookmark bar. ')
+      })
 
       viewCode.addEventListener("click", function() {
         aside.classList.toggle("isOpen");
