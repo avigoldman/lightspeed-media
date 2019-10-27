@@ -2,15 +2,15 @@
 <html lang="en">
   <head>
     <title>Hello!</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
-      
-      @import url('https://fonts.googleapis.com/css?family=Orbitron&display=swap');
-      @import url('https://fonts.googleapis.com/css?family=Comfortaa|Source+Sans+Pro&display=swap');
-      
-      html, body {
+      @import url("https://fonts.googleapis.com/css?family=Orbitron&display=swap");
+      @import url("https://fonts.googleapis.com/css?family=Comfortaa|Source+Sans+Pro&display=swap");
+
+      html,
+      body {
         height: 100%;
         width: 100%;
       }
@@ -19,10 +19,10 @@
         background: #010b13;
         color: white;
         text-align: center;
-        font-family: 'Source Sans Pro';
+        font-family: "Source Sans Pro";
         font-size: 1.5rem;
       }
-      
+
       main {
         position: relative;
         top: 50%;
@@ -31,27 +31,28 @@
         max-width: 50rem;
         width: 80%;
       }
-      
+
       h1 {
-        font-family: 'Orbitron', sans-serif;
+        font-family: "Orbitron", sans-serif;
         letter-spacing: 4px;
-        text-shadow: 0 0 1px #aaa, 0 0 30px #0ff, 0 0 40px orange, 0 0 50px orange,  0 0 60px orange;
+        text-shadow: 0 0 1px #aaa, 0 0 30px #0ff, 0 0 40px orange,
+          0 0 50px orange, 0 0 60px orange;
         line-height: 1.25em;
       }
-      
+
       p {
         line-height: 2rem;
       }
-      
+
       a {
         color: white;
       }
-      
+
       #button {
-        font-family: 'Orbitron', sans-serif;
+        font-family: "Orbitron", sans-serif;
         letter-spacing: 2px;
         background: #A63ADF;
-        padding: .5rem 1.25rem .9rem;
+        padding: 0.5rem 1.25rem 0.9rem;
         border-bottom: 1;
         position: relative;
         text-decoration: none;
@@ -59,11 +60,11 @@
         margin-top: 1rem;
         display: inline-block;
       }
-      
+
       #button:after {
         background: inherit;
         bottom: 0;
-        content: '';
+        content: "";
         display: block;
         height: 50%;
         left: 0;
@@ -73,11 +74,11 @@
         transform-origin: 100%;
         z-index: -1;
       }
-      
+
       #button:before {
         background: inherit;
         top: 0;
-        content: '';
+        content: "";
         display: block;
         height: 50%;
         left: 0;
@@ -87,8 +88,8 @@
         transform-origin: -100%;
         z-index: -1;
         width: 100.25%;
-    }
-      
+      }
+
       button#viewCode {
         text-decoration: underline;
         font: inherit;
@@ -99,72 +100,112 @@
         margin-top: 1rem;
         cursor: pointer;
       }
-      
-      aside.isOpen {
-          transform: translate(0%, -50%);
-          top: 50%;
-          opacity: 1;
-        z-index: 1;
-          
-      }
-      
+
       aside {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        background: transparent;
+        top: 0;
+        left: 0;
         z-index: -1;
-          opacity: 0;
-          top: 0%;
-          transform: translate(0%, -50%);
-          height: 500px;
-          max-width: 500px;
-          width: 40rem;
-          position: absolute;
-          right: 0;
-          background: white;
-          transition: .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-/*           bottom: 0; */
-          left: 0;
-          margin: auto;
-          border: 6px solid #A63ADF;
+        transition: 0.5s;
       }
-      
+
+      aside.isOpen {
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      aside section {
+        z-index: -1;
+        opacity: 0;
+        top: 0%;
+        transform: translate(0%, -50%);
+        height: 500px;
+        max-width: 500px;
+        width: 40rem;
+        position: absolute;
+        right: 0;
+        background: white;
+        transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        /*           bottom: 0; */
+        left: 0;
+        margin: auto;
+      }
+
+      aside.isOpen section {
+        transform: translate(0%, -50%);
+        top: 50%;
+        opacity: 1;
+        z-index: 1;
+        box-shadow: 0 0 10px #fff, 0 10px 20px #fff, 0 -10px 20px #fff,
+          10px 0px 20px #fff, -10px 0px 20px #fff, 0 20px 30px #fff,
+          0 -20px 30px #fff, 20px 0px 30px #fff, -20px 0px 30px #fff,
+          0 0 30px #A63ADF, 0 0 40px #A63ADF, 0 0 50px #A63ADF, 0 0 60px #A63ADF,
+          0 0 70px #A63ADF;
+      }
+
+      button#close {
+        position: absolute;
+        right: 0.5rem;
+        top: 0.5rem;
+        font: inherit;
+        background: transparent;
+        padding: 0;
+        border: 0;
+        line-height: 1em;
+        /* font-family: "Orbitron", sans-serif; */
+        font-size: 1.75rem;
+        color: #41165885;
+      }
     </style>
-  </head>  
+  </head>
   <body>
     <main>
-      <h1>Lightspeed Media </h1>
+      <h1>Lightspeed Media</h1>
 
       <p>
-        Hey there 👋 Here's a handy little <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a>. It'll speed up any video or audio on the web with a single click. 
+        Hey there 👋 Here's a handy little
+        <a href="https://en.wikipedia.org/wiki/Bookmarklet">bookmarklet</a>.
+        It'll speed up any video or audio on the web with a single click.
       </p>
-      
+
       <p>
         Drag this button to your bookmark bar, and you're off 🚀
       </p>
 
-      <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">⚡ Lightspeed</a> 
-      <br>
+      <a
+        id="button"
+        href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()"
+        >⚡ Lightspeed</a
+      >
+      <br />
       <button id="viewCode">
         View the code
       </button>
     </main>
     <aside>
-      <button id="close">
-        close
-      </button>
-      <pre><code></code></pre>
+      <section>
+        <button id="close">
+          &times;
+        </button>
+        <pre><code></code></pre>
+      </section>
     </aside>
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
     <script>
-      const viewCode = document.querySelector('#viewCode')
-      const close = document.querySelector('#close')
-      const aside = document.querySelector('aside')
-      
-      viewCode.addEventListener('click', function() {
-        aside.classList.toggle('isOpen')
-      })
-      
-      close.addEventListener('click', function() {
-        aside.classList.toggle('isOpen')
-      })
+      const viewCode = document.querySelector("#viewCode");
+      const close = document.querySelector("#close");
+      const aside = document.querySelector("aside");
+
+      viewCode.addEventListener("click", function() {
+        aside.classList.toggle("isOpen");
+      });
+
+      close.addEventListener("click", function() {
+        aside.classList.toggle("isOpen");
+      });
     </script>
   </body>
 </html>
