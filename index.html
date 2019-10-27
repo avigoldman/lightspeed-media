@@ -89,7 +89,7 @@
         width: 100.25%;
     }
       
-      button {
+      button#viewCode {
         text-decoration: underline;
         font: inherit;
         font-size: 1.25rem;
@@ -101,23 +101,29 @@
       }
       
       aside.isOpen {
-          transform: translate(0%, 0);
+          transform: translate(0%, -50%);
+          top: 50%;
+          opacity: 1;
+        z-index: 1;
+          
       }
       
       aside {
-          transform: translate(0, -1000%);
+        z-index: -1;
+          opacity: 0;
+          top: 0%;
+          transform: translate(0%, -50%);
           height: 500px;
           max-width: 500px;
           width: 40rem;
-          top: 0;
           position: absolute;
           right: 0;
           background: white;
           transition: .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-          bottom: 0;
+/*           bottom: 0; */
           left: 0;
           margin: auto;
-          border: 6px solid purple;
+          border: 6px solid #A63ADF;
       }
       
     </style>
@@ -136,20 +142,27 @@
 
       <a id="button" href="javascript:(() => {var d=document;[...d.querySelectorAll('.speed-up')].map((v) => v.remove());var v=document.querySelector('video,audio');var p=Math.max(1, v.playbackRate%2+.25);v.playbackRate=p;var s=d.createElement('div');s.className='speed-up';s.style='position:absolute;top:1rem;left:1rem;background:rgba(0,0,0,.8);z-index:9999;color:#fff;font:18px Arial;padding:.5rem 1.5rem;border-radius:3px;';s.innerHTML=p;d.querySelector('body').prepend(s);setTimeout(()=>s.remove(),1500);})()">⚡ Lightspeed</a> 
       <br>
-      <button>
+      <button id="viewCode">
         View the code
       </button>
     </main>
     <aside>
+      <button id="close">
+        close
+      </button>
       <pre><code></code></pre>
     </aside>
     <div class="glitchButton" style="position:fixed;top:20px;right:20px;"></div>
     <script>
-      const button = document.querySelector('button')
+      const viewCode = document.querySelector('#viewCode')
+      const close = document.querySelector('#close')
       const aside = document.querySelector('aside')
       
-      button.addEventListener('click', function() {
-        alert('asdf')
+      viewCode.addEventListener('click', function() {
+        aside.classList.toggle('isOpen')
+      })
+      
+      close.addEventListener('click', function() {
         aside.classList.toggle('isOpen')
       })
     </script>
