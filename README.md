@@ -1,33 +1,22 @@
-# Welcome to Glitch
+# Lightspeed Media
 
-Click `Show` in the header to see your app live. Updates to your code will instantly deploy and update live.
+A bookmarklet to speed up any video or audio on the web with a single click.
 
-**Glitch** is the friendly community where you'll build the app of your dreams. Glitch lets you instantly create, remix, edit, and host an app, bot or site, and you can invite collaborators or helpers to simultaneously edit code with you.
+## About
 
-Find out more [about Glitch](https://glitch.com/about).
+This is an export of an old [Glitch.me](https://glitch.com) project, originally hosted at `lightspeed-media.glitch.me`.
 
-## Your Project
+## What it does
 
-### ← README.md
+The Lightspeed Media bookmarklet allows you to:
+- Speed up any video or audio element on a webpage
+- Cycle through playback speeds (1.25x, 1.5x, 1.75x, 2x)
+- See a visual indicator of the current playback speed
 
-That's this file, where you can tell people what your cool website does and how you built it.
+## How to use
 
-### ← index.html
+Open `index.html` in your browser and drag the purple "⚡ Lightspeed" button to your bookmark bar. Then, on any webpage with video or audio, click the bookmark to increase the playback speed.
 
-Where you'll write the content of your website.
+---
 
-### ← style.css
-
-CSS files add styling rules to your content.
-
-### ← script.js
-
-If you're feeling fancy you can add interactivity to your site with JavaScript.
-
-### ← assets
-
-Drag in `assets`, like images or music, to add them to your project
-
-## Made by [Glitch](https://glitch.com/)
-
-\ ゜ o ゜)ノ
+Made by [@theavigoldman](https://twitter.com/theavigoldman)
